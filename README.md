@@ -127,9 +127,7 @@ See the [brokerage development guide](https://www.quantconnect.com/tutorials/ope
 44. 🧪 Unit test: `IDataQueueUniverseProvider`
     1. different symbol of the same security type (Option, IndexOption)
 45. Implement `Initialize()` to initialize brokerage only through one method. - [TradeStation example](https://github.com/QuantConnect/Lean.Brokerages.TradeStation/blob/master/QuantConnect.TradeStationBrokerage/TradeStationBrokerage.cs#L244)
-46. **NOT FORGET**: `ValidateSubscription()` - [TradeStation example](https://github.com/QuantConnect/Lean.Brokerages.TradeStation/blob/master/QuantConnect.TradeStationBrokerage/TradeStationBrokerage.cs#L1255)
-    1. place in `Initialize()`
-    2. The same in all brokerages.
+46. Keep brokerage authentication independent of QuantConnect account credentials.
 47. Implement `SetJob()` - [TradeStation example](https://github.com/QuantConnect/Lean.Brokerages.TradeStation/blob/master/QuantConnect.TradeStationBrokerage/TradeStationBrokerage.DataQueueHandler.cs#L43)
     1. A brokerage can be started `IDataQueueHandler` and not as a brokerage.
 48. Implement `class BrokerageFactory` - [TradeStation example](https://github.com/QuantConnect/Lean.Brokerages.TradeStation/blob/master/QuantConnect.TradeStationBrokerage/TradeStationBrokerageFactory.cs)
